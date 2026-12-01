@@ -10,6 +10,11 @@
 
 ---
 
+### About Me
+
+Focused on **Python**, **C#**, and **mobile app development**. Experienced with Linux environments, particularly **Arch Linux** systems, alongside containerization and scripting workflows.
+
+---
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/YalvacRamazan/YalvacRamazan/output/github-contribution-grid-snake.svg" alt="GitHub Contribution Snake" />
