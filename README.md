@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="readme-banner.jpg" alt="YalvacRamazan GitHub Profile Banner" width="100%">
+</p>
+
 <p align="left">
   <img src="https://img.shields.io/badge/Linux-FCC624?style=for-the-badge&logo=linux&logoColor=black" alt="Linux" />
   <img src="https://img.shields.io/badge/Arch_Linux-1793D1?style=for-the-badge&logo=arch-linux&logoColor=white" alt="Arch Linux" />
