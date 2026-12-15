@@ -16,6 +16,9 @@ jobs:
     timeout-minutes: 5
     
     steps:
+      - name: checkout repository
+        uses: actions/checkout@v4
+
       # Siyah arka plan ve kırmızı yılan paletiyle animasyon üretimi
       - name: generate github-contribution-grid-snake.svg
         uses: Platane/snk/svg-only@v3
@@ -23,9 +26,18 @@ jobs:
           github_user_name: ${{ github.repository_owner }}
           outputs: |
             dist/github-contribution-grid-snake.svg?palette=github-dark&color_snake=#FF0000&color_dots=#161b22,#3a0404,#6e0606,#a80505,#ff0000
-          
-      # Üretilen dosyayı output branchine yükler
-      - name: push github-contribution-grid-snake.svg to the output branch
+
+      # Arka plan görseli, rozetler, About Me ve yılan animasyonunu tek SVG'de birleştirir
+      - name: compose profile-banner.svg
+        run: |
+          python3 -m pip install --quiet pillow
+          python3 .github/scripts/compose_banner.py \
+            --bg readme-banner.jpg \
+            --snake dist/github-contribution-grid-snake.svg \
+            --out dist/profile-banner.svg
+
+      # Üretilen dosyaları output branchine yükler
+      - name: push generated svgs to the output branch
         uses: crazy-max/ghaction-github-pages@v3.1.0
         with:
           target_branch: output
